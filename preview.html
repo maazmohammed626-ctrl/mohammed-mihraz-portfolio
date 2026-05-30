@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfolio for Mohammed Mihraz, a UK-based BSc Computer Science graduate, junior software developer, and AI voice chatbot developer."
+    />
+    <meta name="author" content="Mohammed Mihraz Kuzhivetti Nhalil" />
+    <meta
+      name="keywords"
+      content="Mohammed Mihraz, junior software developer, Python developer, AI chatbot developer, React, Django, Flask, MongoDB, UK developer portfolio"
+    />
+    <meta property="og:title" content="Mohammed Mihraz | Junior Software Developer" />
+    <meta
+      property="og:description"
+      content="Evidence-led developer portfolio covering Python, AI voice chatbots, data analytics, mobile apps, and software engineering projects."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="dist/og-image.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mohammed Mihraz | Junior Software Developer" />
+    <meta
+      name="twitter:description"
+      content="UK-based BSc Computer Science graduate focused on Python, full-stack development, and AI voice chatbot systems."
+    />
+    <meta name="twitter:image" content="dist/og-image.svg" />
+    <link rel="icon" href="dist/favicon.svg" type="image/svg+xml" />
+    <title>Mohammed Mihraz | Developer Portfolio</title>
+    <style>
+      :root {
+        --ink: #101316;
+        --paper: #f6f1e8;
+        --panel: #191f24;
+        --panel-2: #232b31;
+        --line: rgba(16, 19, 22, 0.16);
+        --muted: #66717a;
+        --lime: #c8ff4d;
+        --blue: #2e78ff;
+        --aqua: #5fe0d2;
+        --coral: #ff7b5f;
+        --white: #ffffff;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: var(--ink);
+        background: var(--paper);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        background:
+          linear-gradient(90deg, rgba(16, 19, 22, 0.05) 1px, transparent 1px),
+          linear-gradient(rgba(16, 19, 22, 0.05) 1px, transparent 1px),
+          var(--paper);
+        background-size: 48px 48px;
+      }
+
+      body.dark {
+        --ink: #f7f3ea;
+        --paper: #11161b;
+        --panel: #f7f3ea;
+        --panel-2: #e7dfd0;
+        --line: rgba(255, 255, 255, 0.14);
+        --muted: #b8c1c9;
+        color: var(--ink);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      .wrap {
+        width: min(1180px, calc(100% - 2rem));
+        margin: 0 auto;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.8rem 0;
+        backdrop-filter: blur(18px);
+      }
+
+      .mark,
+      .nav a,
+      .icon-button,
+      .button,
+      .chip {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.72);
+      }
+
+      body.dark .mark,
+      body.dark .nav a,
+      body.dark .icon-button,
+      body.dark .button,
+      body.dark .chip {
+        background: rgba(17, 22, 27, 0.72);
+      }
+
+      .mark {
+        display: grid;
+        place-items: center;
+        width: 3rem;
+        height: 3rem;
+        color: var(--ink);
+        font-weight: 950;
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.45rem;
+      }
+
+      .nav a {
+        padding: 0.65rem 0.8rem;
+        color: var(--muted);
+        font-size: 0.92rem;
+        font-weight: 850;
+      }
+
+      .nav a:hover {
+        color: var(--ink);
+        background: var(--lime);
+      }
+
+      .nav-actions {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .icon-button {
+        display: grid;
+        place-items: center;
+        min-width: 3rem;
+        height: 3rem;
+        color: var(--ink);
+        cursor: pointer;
+        font-weight: 950;
+      }
+
+      .hero {
+        min-height: calc(100vh - 5rem);
+        display: grid;
+        grid-template-columns: minmax(0, 0.95fr) minmax(360px, 1.05fr);
+        gap: clamp(1rem, 4vw, 3rem);
+        align-items: stretch;
+        padding: 2rem 0 5rem;
+      }
+
+      .hero-copy {
+        display: flex;
+        min-height: 660px;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: clamp(1.25rem, 4vw, 2rem);
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.62);
+      }
+
+      body.dark .hero-copy {
+        background: rgba(17, 22, 27, 0.62);
+      }
+
+      .kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        width: fit-content;
+        margin: 0;
+        padding: 0.5rem 0.65rem;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--lime);
+        color: #101316;
+        font-size: 0.78rem;
+        font-weight: 950;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        max-width: 100%;
+        margin: 1.5rem 0 1rem;
+        font-size: clamp(3.5rem, 5vw, 5.15rem);
+        line-height: 0.9;
+        letter-spacing: 0;
+        overflow-wrap: normal;
+      }
+
+      h1 span {
+        display: block;
+      }
+
+      .role {
+        max-width: 780px;
+        margin: 0;
+        color: var(--muted);
+        font-size: clamp(1.15rem, 2.4vw, 1.7rem);
+        line-height: 1.45;
+        font-weight: 750;
+      }
+
+      .hero-actions,
+      .chips,
+      .links,
+      .project-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+      }
+
+      .hero-actions {
+        margin-top: 1.5rem;
+      }
+
+      .button,
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 3rem;
+        padding: 0.78rem 1rem;
+        color: var(--ink);
+        cursor: pointer;
+        font-weight: 900;
+      }
+
+      .button.primary,
+      .chip.active {
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      .button.lime {
+        background: var(--lime);
+        color: #101316;
+      }
+
+      .hero-stage {
+        position: relative;
+        min-height: 660px;
+        overflow: hidden;
+        border-radius: 8px;
+        background: var(--panel);
+        color: var(--white);
+      }
+
+      body.dark .hero-stage {
+        color: #101316;
+      }
+
+      .hero-stage img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.36;
+      }
+
+      .stage-overlay {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        padding: 1rem;
+      }
+
+      .status-line {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        color: inherit;
+        font-size: 0.75rem;
+        font-weight: 950;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .console {
+        align-self: center;
+        padding: clamp(1.2rem, 4vw, 2rem);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 8px;
+        background: rgba(0, 0, 0, 0.44);
+        backdrop-filter: blur(12px);
+      }
+
+      body.dark .console {
+        background: rgba(255, 255, 255, 0.56);
+      }
+
+      .console-score {
+        display: block;
+        color: var(--lime);
+        font-size: clamp(3.5rem, 9vw, 7rem);
+        line-height: 0.9;
+        font-weight: 950;
+      }
+
+      body.dark .console-score {
+        color: #101316;
+      }
+
+      .console h2 {
+        margin: 0.7rem 0;
+        font-size: clamp(1.6rem, 4vw, 3rem);
+        line-height: 1;
+      }
+
+      .console p {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.82);
+        line-height: 1.65;
+      }
+
+      body.dark .console p {
+        color: rgba(16, 19, 22, 0.76);
+      }
+
+      .console-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        margin-top: 1rem;
+      }
+
+      .console-tags span,
+      .tag {
+        padding: 0.42rem 0.58rem;
+        border-radius: 8px;
+        background: rgba(200, 255, 77, 0.18);
+        color: inherit;
+        font-size: 0.78rem;
+        font-weight: 850;
+      }
+
+      section {
+        padding: clamp(3.5rem, 8vw, 6rem) 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .section-head {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        gap: 1rem;
+        align-items: end;
+        margin-bottom: 1.5rem;
+      }
+
+      .eyebrow {
+        margin: 0;
+        color: var(--accent-2);
+        font-size: 0.76rem;
+        font-weight: 950;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .section-head h2,
+      .big-title {
+        margin: 0;
+        font-size: clamp(2.4rem, 6vw, 5.5rem);
+        line-height: 0.95;
+      }
+
+      .section-head p:last-child {
+        margin: 0;
+        color: var(--muted);
+        font-size: 1.05rem;
+        line-height: 1.7;
+      }
+
+      .proof-grid,
+      .project-grid,
+      .capability-grid,
+      .case-grid {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .proof-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .project-grid,
+      .capability-grid,
+      .case-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .card {
+        min-height: 12rem;
+        padding: 1.1rem;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.7);
+        box-shadow: 0 18px 60px rgba(16, 19, 22, 0.08);
+      }
+
+      body.dark .card {
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .card:hover {
+        transform: translateY(-4px);
+        border-color: var(--ink);
+      }
+
+      .metric {
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      .metric strong {
+        display: block;
+        margin-bottom: 0.7rem;
+        color: var(--lime);
+        font-size: clamp(2.4rem, 6vw, 4.6rem);
+        line-height: 0.88;
+      }
+
+      .card h3 {
+        margin: 0 0 0.7rem;
+        font-size: 1.35rem;
+      }
+
+      .card p {
+        margin: 0.6rem 0 0;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+
+      .metric p {
+        color: rgba(246, 241, 232, 0.8);
+      }
+
+      .project-card {
+        display: grid;
+        grid-template-rows: auto auto 1fr auto;
+        min-height: 22rem;
+      }
+
+      .project-type {
+        display: inline-flex;
+        width: fit-content;
+        margin: 0 0 0.9rem;
+        padding: 0.45rem 0.58rem;
+        border-radius: 8px;
+        background: var(--lime);
+        color: #101316;
+        font-size: 0.76rem;
+        font-weight: 950;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        margin-top: 1rem;
+      }
+
+      .tag {
+        background: rgba(16, 19, 22, 0.08);
+        color: var(--ink);
+      }
+
+      body.dark .tag {
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      .links {
+        margin-top: 1rem;
+      }
+
+      .links a {
+        display: inline-flex;
+        min-height: 2.55rem;
+        align-items: center;
+        padding: 0.55rem 0.7rem;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        font-weight: 900;
+      }
+
+      .case-stage {
+        display: grid;
+        grid-template-columns: 280px minmax(0, 1fr);
+        gap: 1rem;
+      }
+
+      .case-panel {
+        min-height: 22rem;
+        padding: clamp(1.2rem, 4vw, 2rem);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+        color: var(--white);
+      }
+
+      body.dark .case-panel {
+        background: var(--panel);
+        color: #101316;
+      }
+
+      .case-panel h3 {
+        margin: 0;
+        font-size: clamp(2rem, 5vw, 4.2rem);
+        line-height: 0.96;
+      }
+
+      .case-panel p {
+        max-width: 780px;
+        color: rgba(255, 255, 255, 0.78);
+        font-size: 1.05rem;
+        line-height: 1.7;
+      }
+
+      body.dark .case-panel p {
+        color: rgba(16, 19, 22, 0.76);
+      }
+
+      .project-item.hidden {
+        display: none;
+      }
+
+      .footer-cta {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 1rem;
+        align-items: center;
+        padding-bottom: 5rem;
+      }
+
+      @media (max-width: 900px) {
+        .hero,
+        .section-head,
+        .case-stage,
+        .footer-cta,
+        .proof-grid,
+        .project-grid,
+        .capability-grid,
+        .case-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-copy,
+        .hero-stage {
+          min-height: auto;
+        }
+
+        .hero-stage {
+          min-height: 560px;
+        }
+
+        h1 {
+          font-size: clamp(3.3rem, 13vw, 5rem);
+        }
+
+        .nav {
+          order: 3;
+          width: 100%;
+        }
+
+        .topbar {
+          flex-wrap: wrap;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .wrap {
+          width: min(100% - 1rem, 1180px);
+        }
+
+        h1 {
+          font-size: clamp(2.9rem, 16vw, 4.2rem);
+        }
+
+        .button,
+        .chip {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar wrap">
+      <a class="mark" href="#home" aria-label="Home">MM</a>
+      <nav class="nav" aria-label="Portfolio sections">
+        <a href="#proof">Proof</a>
+        <a href="#case">Case Study</a>
+        <a href="#work">Work</a>
+        <a href="#hire">Why Hire Me</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-button" type="button" id="themeToggle">Mode</button>
+        <a class="icon-button" href="dist/Mohammed_Mihraz_CV.pdf" download>CV</a>
+      </div>
+    </header>
+
+    <main>
+      <section id="home" class="hero wrap">
+        <div class="hero-copy">
+          <div>
+            <p class="kicker">UK-based BSc Computer Science graduate</p>
+            <h1><span>Mohammed</span><span>Mihraz</span></h1>
+            <p class="role">
+              Junior Software Developer / AI Voice Chatbot Developer building practical
+              Python, data, web, and AI automation projects for real-world workflows.
+            </p>
+            <div class="hero-actions">
+              <a class="button primary" href="#contact">Contact</a>
+              <a class="button" href="mailto:maazmohammed626@gmail.com">Email</a>
+              <a class="button lime" href="dist/Mohammed_Mihraz_CV.pdf" download>Download CV</a>
+              <a class="button" href="dist/AI_Voice_Chatbot_Final_Project.pdf" download>AI Project Report</a>
+            </div>
+          </div>
+
+          <div>
+            <p class="eyebrow">Choose a recruiter lens</p>
+            <div class="chips" id="roleButtons">
+              <button class="chip" type="button" data-role="python">Python Developer</button>
+              <button class="chip active" type="button" data-role="chatbot">AI Chatbot Developer</button>
+              <button class="chip" type="button" data-role="fullstack">Junior Full Stack</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-stage" aria-label="Interactive role summary">
+          <img src="dist/developer-workspace.png" alt="Professional developer workspace" />
+          <div class="stage-overlay">
+            <div class="status-line">
+              <span>Open to UK junior roles</span>
+              <span>Portfolio OS</span>
+            </div>
+            <div class="console" id="fitCard">
+              <span class="console-score">95%</span>
+              <h2>AI Chatbot Developer fit</h2>
+              <p>
+                Final-year voice chatbot using Whisper, Sentence Transformers, dialogue states,
+                Google TTS, and evaluation metrics.
+              </p>
+              <div class="console-tags">
+                <span>Whisper</span><span>NLP</span><span>Semantic Search</span><span>TTS</span><span>Evaluation</span>
+              </div>
+            </div>
+            <div class="status-line">
+              <span>Python / React / MongoDB</span>
+              <span>Evidence-led projects</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="proof" class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Project evidence</p>
+            <h2>Measured work, not just claims.</h2>
+          </div>
+          <p>
+            The portfolio is built around concrete coursework and project artefacts: reports,
+            repositories, datasets, prototypes, evaluation metrics, and implementation decisions.
+          </p>
+        </div>
+        <div class="proof-grid">
+          <article class="card metric"><strong>100%</strong><p>intent classification accuracy in predefined AI chatbot testing</p></article>
+          <article class="card metric"><strong>5</strong><p>simulated property configurations in the hospitality chatbot</p></article>
+          <article class="card metric"><strong>7</strong><p>mobile app exercises across UI, forms, lists, navigation, and APIs</p></article>
+          <article class="card metric"><strong>6+</strong><p>project reports spanning software, data, AI, mobile, and architecture</p></article>
+        </div>
+      </section>
+
+      <section id="case" class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Flagship case study</p>
+            <h2>AI voice chatbot for short-term letting.</h2>
+          </div>
+          <p>
+            A working prototype for Airbnb and Booking.com style guest communication, designed
+            around repeated host questions and property-specific answers.
+          </p>
+        </div>
+
+        <div class="case-stage">
+          <div class="chips" id="caseButtons">
+            <button class="chip active" type="button" data-case="Problem">Problem</button>
+            <button class="chip" type="button" data-case="Solution">Solution</button>
+            <button class="chip" type="button" data-case="Technical Build">Technical Build</button>
+            <button class="chip" type="button" data-case="Result">Result</button>
+          </div>
+          <article class="case-panel" id="casePanel">
+            <p class="eyebrow">Problem</p>
+            <h3>Hosts repeatedly answer the same guest questions.</h3>
+            <p>
+              Common questions about check-in, Wi-Fi, house rules, amenities, parking, and
+              access create repetitive manual communication for short-term letting hosts.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="work" class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Selected work</p>
+            <h2>Filter the project wall.</h2>
+          </div>
+          <p>
+            Recruiters can quickly switch between AI, data, frontend/mobile, and architecture
+            evidence without digging through long academic reports first.
+          </p>
+        </div>
+
+        <div class="project-controls" id="filterButtons">
+          <button class="chip active" type="button" data-filter="all">All</button>
+          <button class="chip" type="button" data-filter="ai">AI</button>
+          <button class="chip" type="button" data-filter="data">Data</button>
+          <button class="chip" type="button" data-filter="frontend">Frontend</button>
+          <button class="chip" type="button" data-filter="architecture">Architecture</button>
+        </div>
+
+        <div class="project-grid" style="margin-top: 1rem">
+          <article class="card project-card project-item" data-category="ai">
+            <span class="project-type">AI / Voice</span>
+            <h3>AI Voice Chatbot for Guest Communication</h3>
+            <p>Voice-enabled hospitality assistant using semantic NLP and multi-property response generation.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">Whisper</span><span class="tag">Sentence Transformers</span></div>
+            <div class="links"><a href="dist/AI_Voice_Chatbot_Final_Project.pdf" download>Report</a><a href="https://github.com/maazmohammed626-ctrl">GitHub</a></div>
+          </article>
+
+          <article class="card project-card project-item" data-category="data">
+            <span class="project-type">Data / Analytics</span>
+            <h3>NorthStar Database and Analytics</h3>
+            <p>Integrated logistics datasets to investigate delivery reliability, complaints, route overrides, and operational risk.</p>
+            <div class="tags"><span class="tag">SQL</span><span class="tag">R</span><span class="tag">Python</span><span class="tag">MongoDB</span><span class="tag">PyMongo</span></div>
+            <div class="links"><a href="dist/Database_Analytics_Assessment.pdf" download>Report</a><a href="https://github.com/maazmohammed626-ctrl/northstar-database-analytics">Repo</a></div>
+          </article>
+
+          <article class="card project-card project-item" data-category="ai">
+            <span class="project-type">Machine Learning</span>
+            <h3>ML Coursework Portfolio</h3>
+            <p>Applied KNN, Random Forest, SVM, MLP, CNN, clustering, and regression with model evaluation.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">KNN</span><span class="tag">Random Forest</span><span class="tag">CNN</span><span class="tag">Regression</span></div>
+            <div class="links"><a href="dist/Machine_Learning_Portfolio.pdf" download>Report</a></div>
+          </article>
+
+          <article class="card project-card project-item" data-category="frontend">
+            <span class="project-type">Mobile / UI</span>
+            <h3>Mobile App Development Portfolio</h3>
+            <p>Seven mobile exercises covering wireframes, UI flows, RecyclerView, Retrofit, forms, contacts, and reservation screens.</p>
+            <div class="tags"><span class="tag">Java</span><span class="tag">Android</span><span class="tag">RecyclerView</span><span class="tag">Retrofit</span><span class="tag">JSON</span></div>
+            <div class="links"><a href="dist/Mobile_App_Development_Portfolio.pdf" download>Report</a><a href="https://youtu.be/fjp_ce7TyZ0?si=EEnZtlcHmbv9-Xhl">Demo</a></div>
+          </article>
+
+          <article class="card project-card project-item" data-category="architecture">
+            <span class="project-type">Software Design</span>
+            <h3>Applied Software Engineering Design</h3>
+            <p>Component-based hk.net credential package workflow with use case, class, sequence, state, and component diagrams.</p>
+            <div class="tags"><span class="tag">UML</span><span class="tag">Use Cases</span><span class="tag">Class Diagrams</span><span class="tag">Component Design</span></div>
+            <div class="links"><a href="dist/Applied_Software_Engineering_Assessment.pdf" download>Report</a></div>
+          </article>
+
+          <article class="card project-card project-item" data-category="ai">
+            <span class="project-type">AI Theory</span>
+            <h3>Smart Assistant Agent Analysis</h3>
+            <p>PEAS, observability, dynamic environments, stochastic behaviour, learning agents, and search algorithm reasoning.</p>
+            <div class="tags"><span class="tag">AI Agents</span><span class="tag">PEAS</span><span class="tag">Search</span><span class="tag">Learning Agents</span></div>
+            <div class="links"><a href="dist/Artificial_Intelligence_Assignment.pdf" download>Report</a></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="hire" class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Why hire me</p>
+            <h2>Junior, but already evidence-driven.</h2>
+          </div>
+          <p>
+            The strongest signal is range with focus: Python, AI, databases, frontend/mobile,
+            software design, and documentation all tied to working deliverables.
+          </p>
+        </div>
+        <div class="capability-grid">
+          <article class="card"><h3>Backend and APIs</h3><p>Python, Flask/Django foundations, REST API thinking, JSON datasets, PyMongo CRUD operations, and structured data handling.</p></article>
+          <article class="card"><h3>AI and Data</h3><p>Whisper speech recognition, Sentence Transformers, ML model evaluation, SQL analysis, R visualisation, and feature engineering.</p></article>
+          <article class="card"><h3>Frontend and Mobile</h3><p>React portfolio UI, Streamlit AI interface, responsive CSS, Android-style app workflows, forms, lists, navigation, and API screens.</p></article>
+          <article class="card"><h3>Engineering Process</h3><p>UML modelling, iterative development, testing scenarios, evaluation metrics, GitHub repositories, documentation, and deployment-ready structure.</p></article>
+        </div>
+      </section>
+
+      <section id="contact" class="wrap footer-cta">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2 class="big-title">Open to junior developer roles in the UK.</h2>
+        </div>
+        <div class="hero-actions">
+          <a class="button lime" href="mailto:maazmohammed626@gmail.com">Email Me</a>
+          <a class="button primary" href="dist/Mohammed_Mihraz_CV.pdf" download>Download CV</a>
+          <a class="button" href="https://www.linkedin.com/in/mohammed-mihraz-kuzhivetti-nhalil-0a5110292">LinkedIn</a>
+          <a class="button" href="https://github.com/maazmohammed626-ctrl">GitHub</a>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const roleData = {
+        python: {
+          score: "92%",
+          title: "Python Developer fit",
+          copy:
+            "Python project work, data processing, Streamlit AI interfaces, API thinking, and backend internship experience.",
+          tags: ["Python", "Flask/Django", "JSON", "MongoDB", "Testing"],
+        },
+        chatbot: {
+          score: "95%",
+          title: "AI Chatbot Developer fit",
+          copy:
+            "Final-year voice chatbot using Whisper, Sentence Transformers, dialogue states, Google TTS, and evaluation metrics.",
+          tags: ["Whisper", "NLP", "Semantic Search", "TTS", "Evaluation"],
+        },
+        fullstack: {
+          score: "88%",
+          title: "Junior Full Stack fit",
+          copy:
+            "React portfolio, Python backend exposure, database projects, REST API foundations, and deployable web structure.",
+          tags: ["React", "Python", "REST APIs", "MySQL", "Git"],
+        },
+      };
+
+      const caseData = {
+        Problem: {
+          title: "Hosts repeatedly answer the same guest questions.",
+          copy:
+            "Common questions about check-in, Wi-Fi, house rules, amenities, parking, and access create repetitive manual communication for short-term letting hosts.",
+        },
+        Solution: {
+          title: "A voice-first assistant for property-specific answers.",
+          copy:
+            "The chatbot understands guest intent, stores light conversation context, and retrieves responses from structured multi-property data.",
+        },
+        "Technical Build": {
+          title: "Whisper, Sentence Transformers, Streamlit, and Google TTS.",
+          copy:
+            "The system combines speech-to-text, semantic intent matching with cosine similarity, text-to-speech output, JSON knowledge bases, logging, and automated evaluation.",
+        },
+        Result: {
+          title: "100% intent accuracy across predefined scenarios.",
+          copy:
+            "The prototype handled common hospitality queries, supported multi-turn interactions, used five simulated properties, and had a 0% unexpected fallback rate in evaluation.",
+        },
+      };
+
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        document.body.classList.toggle("dark");
+      });
+
+      document.getElementById("roleButtons").addEventListener("click", (event) => {
+        const button = event.target.closest("button[data-role]");
+        if (!button) return;
+        document.querySelectorAll("#roleButtons .chip").forEach((chip) => chip.classList.remove("active"));
+        button.classList.add("active");
+        const data = roleData[button.dataset.role];
+        document.getElementById("fitCard").innerHTML = `
+          <span class="console-score">${data.score}</span>
+          <h2>${data.title}</h2>
+          <p>${data.copy}</p>
+          <div class="console-tags">${data.tags.map((tag) => `<span>${tag}</span>`).join("")}</div>
+        `;
+      });
+
+      document.getElementById("caseButtons").addEventListener("click", (event) => {
+        const button = event.target.closest("button[data-case]");
+        if (!button) return;
+        document.querySelectorAll("#caseButtons .chip").forEach((chip) => chip.classList.remove("active"));
+        button.classList.add("active");
+        const data = caseData[button.dataset.case];
+        document.getElementById("casePanel").innerHTML = `
+          <p class="eyebrow">${button.dataset.case}</p>
+          <h3>${data.title}</h3>
+          <p>${data.copy}</p>
+        `;
+      });
+
+      document.getElementById("filterButtons").addEventListener("click", (event) => {
+        const button = event.target.closest("button[data-filter]");
+        if (!button) return;
+        document.querySelectorAll("#filterButtons .chip").forEach((chip) => chip.classList.remove("active"));
+        button.classList.add("active");
+        const filter = button.dataset.filter;
+        document.querySelectorAll(".project-item").forEach((project) => {
+          project.classList.toggle("hidden", filter !== "all" && project.dataset.category !== filter);
+        });
+      });
+    </script>
+  </body>
+</html>
